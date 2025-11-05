@@ -1,0 +1,12 @@
+<%= simple_form_for(@flat) do |f| %>
+  <%= f.input :name %>
+  <%= f.input :address %>
+  <%= f.input :description %>
+  <%= f.input :number_of_guests, label: "Number of guests" %>
+  <%= f.input :price_per_night, label: "Price per night" %>
+
+  <div class="d-flex gap-2 mt-3">
+    <%= f.submit (@flat.new_record? ? "Create Flat" : "Update Flat"), class: "btn btn-primary" %>
+    <%= link_to "Cancel", (@flat.new_record? ? flats_path : flat_path(@flat)), class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

@@ -1,0 +1,26 @@
+<div class="container my-4">
+  <div class="row justify-content-center mt-2">
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title mb-2"><%= @flat.name %></h5>
+          <p class="text-muted mb-3"><%= @flat.address %></p>
+
+          <div class="d-flex justify-content-center gap-3 mb-3">
+            <span><i class="fa fa-users"></i> <%= @flat.number_of_guests %></span>
+            <span><i class="fa fa-euro"></i> <%= @flat.price_per_night %></span>
+          </div>
+
+          <div class="d-flex justify-content-center gap-2">
+            <%= link_to "Edit", edit_flat_path(@flat), class: "btn btn-sm btn-warning" %>
+            <%= button_to "Delete", flat_path(@flat),
+                  method: :delete,
+                  data: { turbo_confirm: "Delete this flat?" },
+                  class: "btn btn-sm btn-danger" %>
+            <%= link_to "Back", flats_path, class: "btn btn-sm btn-outline-primary" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
